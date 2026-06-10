@@ -1,0 +1,31 @@
+{
+  "name": "Lunix — Gestión de Inventarios",
+  "short_name": "Lunix Bodega",
+  "description": "App de bodeguero: consulta de stock, movimientos rápidos y escaneo",
+  "start_url": "/bodega",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#f59e0b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Consultar stock",
+      "url": "/bodega/stock",
+      "description": "Búsqueda rápida de stock"
+    },
+    {
+      "name": "Registrar movimiento",
+      "url": "/bodega/movimiento",
+      "description": "Entrada o salida rápida"
+    }
+  ],
+  "categories": ["business", "productivity"]
+}

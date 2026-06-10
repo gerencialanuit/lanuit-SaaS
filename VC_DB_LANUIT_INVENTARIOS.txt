@@ -1,0 +1,1 @@
+mkdir src\lib & mkdir src\components & mkdir src\app\productos & mkdir src\app\inventario & mkdir src\app\movimientos & mkdir src\app\reservas

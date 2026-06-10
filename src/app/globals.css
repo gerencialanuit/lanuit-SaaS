@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ── Paleta corporativa Lunix Lanuit Cloud ── */
+@theme inline {
+  /* Reemplaza amber por dorado corporativo */
+  --color-amber-50:  #fdf9ec;
+  --color-amber-100: #f9edca;
+  --color-amber-200: #f2d98e;
+  --color-amber-300: #e8c15a;
+  --color-amber-400: #d4a93c;
+  --color-amber-500: #C9A84C;
+  --color-amber-600: #a8882a;
+  --color-amber-700: #886a1c;
+  --color-amber-800: #6b5016;
+  --color-amber-900: #4e3a10;
+}
+
+:root {
+  --background: #000000;
+  --surface: #0c0c0d;
+  --surface-2: #141415;
+  --border: #1f1f23;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+  --gold: #C9A84C;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+/* Scrollbar dorado */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 3px;
+  opacity: 0.6;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a93c;
+}
+
+/* Selección de texto en dorado */
+::selection {
+  background: rgba(201, 168, 76, 0.30);
+  color: #ffffff;
+}
+
+/* Inputs */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* Transiciones globales suaves */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
