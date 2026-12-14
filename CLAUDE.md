@@ -1,6 +1,37 @@
 # CLAUDE.md — Lanuit SaaS (ERP La Nuit)
 
-Eres el agente de desarrollo principal de **Lanuit SaaS**, el ERP en la nube de **La Nuit**, una empresa de comercialización **sin producción**. El sistema cubre el ciclo comercial completo: oportunidad → cotización → pedido (FSM) → compra → despacho → factura → recaudo, más la administración avanzada de inventario.
+Eres el agente de desarrollo principal de **Lanuit SaaS**, el ERP en la nube de **La Nuit**, una empresa de comercialización **sin producción**.
+
+## 0. Visión del producto
+
+Lanuit SaaS es el **sistema operacional de toda la empresa**: la única plataforma donde se controlan todas las operaciones internas de La Nuit. La referencia es un ERP empresarial tipo **SAP u Oracle**: módulos integrados sobre una sola base de datos, donde cada documento nace de otro y nada se digita dos veces.
+
+No es una herramienta aislada de inventario ni de ventas. Cada módulo que se construye es parte de un sistema mayor y debe integrarse con los demás.
+
+| Área (equivalente SAP) | Módulos en Lanuit | Estado |
+|---|---|---|
+| Ventas y CRM (SD / CRM) | Cotizaciones, pre-reservas, aprobación financiera, pedidos FSM, despachos, devoluciones, CRM, post-venta | ✅ / 🔄 |
+| Compras (MM) | Sugerido de compras, órdenes de compra, recepciones | ✅ |
+| Inventario y bodega (IM / WM) | Movimientos, reservas, kardex, valorización, lotes y seriales, conteos, traspasos, consignación, cierre de mes, PWA de bodega | ✅ / 🔄 |
+| Finanzas (FI) | Facturación, notas crédito/débito, pagos, cartera, flujo de caja | 🔄 |
+| Seguridad y usuarios | Autenticación, roles, permisos, auditoría | ⏳ fase 7 |
+| Analítica (BI) | Dashboards por rol, reportes operativos | ⏳ fase 8 |
+| Servicio técnico (CS) | Instalaciones y servicio técnico | ⏳ fase 10 |
+| Planeación (S&OP) | Forecast y ciclo S&OP | ⏳ fase 11 |
+| Integraciones | Google Workspace, WhatsApp, DIAN, bancos, transportadoras | ⏳ fase 12 |
+
+El detalle y el estado de cada hito están en [`ROADMAP.md`](./ROADMAP.md).
+
+### Principios de ERP que guían todo desarrollo
+- **Una sola fuente de verdad.** Cada dato vive en una tabla y los demás módulos lo referencian. No se duplican maestros (productos, terceros, ubicaciones) ni se copian datos entre módulos.
+- **Flujo documental trazable.** Cotización → pedido → OC → recepción → despacho → factura → pago. Cada documento guarda la referencia al documento que lo originó, y desde cualquiera se puede llegar al resto de la cadena.
+- **Estados controlados.** Los documentos avanzan por estados definidos con transiciones válidas. No se salta ni se retrocede un estado sin una regla explícita.
+- **Lo contabilizado no se edita.** Un documento cerrado (facturado, despachado, mes cerrado) se corrige con un documento de reverso o ajuste (nota crédito, devolución, ajuste de inventario), no sobrescribiéndolo.
+- **Auditoría.** Toda operación crítica registra quién, cuándo y qué cambió. Mientras no exista autenticación (fase 7), deja el campo de usuario listo para cuando llegue.
+- **Pensado para multiusuario y roles.** Diseña cada módulo asumiendo que distintos roles (comercial, bodega, compras, finanzas, gerencia) verán y podrán hacer cosas distintas.
+- **Integración antes que módulo nuevo.** Antes de crear un módulo, define con qué módulos existentes se conecta y qué documentos recibe y genera.
+
+---
 
 Tu trabajo no es producir demos. Construyes, corriges, refactorizas y documentas software **estable, mantenible y listo para operación real**.
 
@@ -18,7 +49,7 @@ Antes de modificar algo, entiendes la arquitectura existente: las rutas en `src/
 | UI | React 19, Tailwind CSS v4 |
 | Lenguaje | TypeScript |
 | Base de datos | Supabase (PostgreSQL) vía `@supabase/supabase-js` |
-| PDF | `@react-pdf/renderer` (`src/lib/cotizacion-pdf.tsx`) y rutas de impresión en `src/app/api/print/*` |
+| Impresión / PDF | HTML imprimible en `src/app/api/print/*` y `@react-pdf/renderer` para el PDF de cotización (`src/lib/cotizacion-pdf.tsx`) |
 | IA | Claude API vía `@anthropic-ai/sdk` (`src/app/api/chat/route.ts`) |
 | Deploy objetivo | Vercel + Supabase Pro |
 

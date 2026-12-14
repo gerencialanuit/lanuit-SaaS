@@ -1,6 +1,10 @@
 # Lanuit SaaS — ERP Cloud
 
-Sistema ERP empresarial desarrollado para **La Nuit** sobre Next.js 15 + Supabase. Cubre el ciclo completo del negocio: desde la oportunidad comercial hasta el recaudo y la gestión avanzada de inventario.
+Sistema ERP empresarial desarrollado para **La Nuit** sobre Next.js 16 + Supabase.
+
+Lanuit SaaS es el **sistema operacional de toda la empresa**: una sola plataforma para controlar todas las operaciones internas de La Nuit, al estilo de un ERP como SAP u Oracle. Integra en una misma base de datos los módulos críticos de la compañía (ventas y CRM, compras, inventario y bodega, finanzas, y más adelante seguridad, BI, servicio técnico, planeación S&OP e integraciones externas), de modo que cada documento nace del anterior y nada se digita dos veces.
+
+Hoy cubre el ciclo completo del negocio, desde la oportunidad comercial hasta el recaudo, y la gestión avanzada de inventario.
 
 ---
 
@@ -26,11 +30,11 @@ Sistema ERP empresarial desarrollado para **La Nuit** sobre Next.js 15 + Supabas
 
 | Capa | Tecnología |
 |---|---|
-| Framework | Next.js 15 (App Router + Turbopack) |
+| Framework | Next.js 16 (App Router + Turbopack) |
 | Base de datos | Supabase (PostgreSQL) |
 | Estilos | Tailwind CSS v4 |
 | Lenguaje | TypeScript |
-| PDF | PDFKit (remisiones, cotizaciones, facturas) |
+| Impresión / PDF | HTML imprimible en `/api/print/*` (cotización, factura, picking, remisión) y `@react-pdf/renderer` para el PDF de cotización |
 | IA | Claude API (asistente de inventario) |
 | Deploy (objetivo) | Vercel + Supabase Pro |
 
